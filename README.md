@@ -64,7 +64,7 @@ Chat, importación masiva de alumnos, login con Google, facturación SaaS.
 |---|---|
 | Backend | Laravel (última versión estable) |
 | Base de datos | PostgreSQL |
-| Frontend | Por definir (ver [Decisiones abiertas](#decisiones-abiertas)) |
+| Frontend | Inertia + Vue |
 | Colas y tareas programadas | Laravel Queue + Scheduler |
 | Roles y permisos | `spatie/laravel-permission` |
 | Autenticación | Laravel Fortify o Breeze (+ Socialite para Google en F3) |
@@ -273,7 +273,6 @@ Orden de construcción de la Fase 1:
 
 ## Decisiones abiertas
 
-- **Frontend:** a definir (por ejemplo Livewire o Inertia + Vue).
 - **Notificaciones:** proveedor de email y, eventualmente, WhatsApp.
 - **Check-in QR (F2):** QR personal por reserva o QR fijo por sede.
 - **Hosting y despliegue.**
