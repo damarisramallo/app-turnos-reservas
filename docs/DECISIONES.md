@@ -40,6 +40,21 @@ Reunir en un solo lugar las decisiones **confirmadas** hasta hoy, resolver las c
 | D-18 | Permisos iniciales | Ver sección 3.6. |
 | D-19 | Privacidad y registro de la base | **Diferido**: política de privacidad y registro de la base de datos se definen con el desarrollo avanzado y asesoramiento legal. |
 
+### 2.3 Tenancy y acceso
+
+| ID | Tema | Decisión | Fase |
+| --- | --- | --- | --- |
+| D-20 | Sin vínculo activo | Un usuario autenticado sin vínculo activo ve “Tu cuenta no está asignada a ningún establecimiento” y solo puede cerrar sesión. | F1 |
+| D-21 | Varios vínculos activos | Un usuario puede tener varios vínculos activos en establecimientos distintos. Elige con cuál operar; no se bloquea la cuenta. La selección se revalida en cada petición. | F1 |
+| D-22 | Operador del sistema | Excepción global sin vínculo ni establecimiento activo. En F1 opera por consola con SSH; 2FA web según la spec 004. | F1 |
+| D-23 | Pertenencia y estado | Primero se comprueba la pertenencia: recurso ajeno → 404. Luego el estado o permiso: establecimiento desactivado o permiso faltante → 403. | F1 |
+| D-24 | Operador sobre establecimiento desactivado | Solo lectura, reactivación y gestión de vínculos; no otras operaciones. | F1 |
+| D-25 | Ciclo de vida de vínculos | Varios activos en establecimientos distintos; máximo uno por par. Alta y reactivación exigen usuario habilitado y establecimiento activo. Desactivar o reactivar no borra historial. | F1 |
+| D-26 | Ciclo de vida de establecimientos | Desactivar o reactivar no modifica vínculos ni borra datos. Los usuarios pierden o recuperan acceso desde la petición siguiente. | F1 |
+| D-27 | No-op de estados | Repetir desactivar o reactivar no cambia el estado, no actualiza `updated_at` ni genera una transición nueva; informa con código 0. | F1 |
+| D-28 | Sedes | El alta de establecimiento crea una sede principal activa con dirección obligatoria y nombre opcional (`Sede principal` por defecto). Un establecimiento tiene una o más sedes; el nombre es único por establecimiento. Desactivar o reactivar conserva datos. No existe `is_main` y no se crea otra sede automáticamente. | F1 |
+| D-29 | Consentimientos | Los consentimientos de plataforma son globales; los específicos del gimnasio pertenecen al establecimiento. `user_consents` se diferencia por alcance. El detalle se define en la spec 003. | F1 |
+
 ---
 
 ## 3. Detalle de las decisiones
@@ -159,6 +174,10 @@ Formato `módulo.acción`, con el establecimiento como *team* de `spatie/laravel
 | SRS | RF-001, RF-020 | Registro propio solo para mayores de 18; alta de menores por administración con responsable |
 | SRS | RF-150, sección 6.4 | Notificaciones por email e in-app; push web PWA en F2; QR rotativo por sede |
 | SRS | Sección 10 | Renombrar a «Decisiones confirmadas» y remitir a este registro |
+| SRS | Sección 2 | Separar gestión de establecimientos y de sedes; alinear con D-18 |
+| SRS | 7.1 y RF-031 | Sede principal automática, dirección obligatoria, nombre único por establecimiento y alcance de consentimientos |
+| SRS | 7.3 | Registrar unicidad de nombre de sede por establecimiento y de par usuario-establecimiento |
+| Arquitectura | ADR-003 | Establecimiento de la petición revalidado en cada petición y selector cuando hay varios vínculos activos |
 | Arquitectura | ADR-009 | Autenticación con el kit oficial (Fortify); 2FA por rol |
 | Arquitectura | ADR-015 | Pasa a **Aceptada**: QR rotativo por sede |
 | Arquitectura | ADR-016 | Proveedor AWS Lightsail; correo con Amazon SES |

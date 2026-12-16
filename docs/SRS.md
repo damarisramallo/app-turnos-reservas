@@ -52,7 +52,8 @@ Roles: Superadmin, Administrador, Recepcionista, Profesor, Alumno. Los permisos 
 
 | Acción | Super | Admin | Recep. | Prof. | Alumno |
 | --- | :-: | :-: | :-: | :-: | :-: |
-| Gestionar establecimientos/sedes | ✓ | sedes propias | – | – | – |
+| Gestionar establecimientos | ✓ | – | – | – | – |
+| Gestionar sedes | ✓ | ✓ (de su establecimiento) | – | – | – |
 | Configurar reglas de reservas | ✓ | ✓ | – | – | – |
 | Gestionar actividades y agenda | ✓ | ✓ | ver | ver sus clases | ver |
 | Gestionar planes y precios | ✓ | ✓ | – | – | – |
@@ -97,7 +98,7 @@ Roles: Superadmin, Administrador, Recepcionista, Profesor, Alumno. Los permisos 
 ### 3.3 Actividades, sedes y profesores
 
 - **RF-030** \[F1\] CRUD de actividades: nombre, descripción, duración, capacidad máxima, sede, requiere membresía, permite lista de espera, anticipación mínima/máxima de reserva, requisitos. Desactivar en lugar de eliminar.
-- **RF-031** \[F1\] CRUD de sedes de un establecimiento.
+- **RF-031** \[F1\] CRUD de sedes de un establecimiento. El alta de un establecimiento crea su sede principal; en F1 la spec 001 cubre alta, desactivación y reactivación; la edición se difiere a una spec posterior.
 - **RF-032** \[F1\] CRUD de profesores; asignar actividades; desactivar.
 - **RF-033** \[F2\] Disponibilidad y licencias de profesores.
 - **RF-034** \[F1\] Impedir que un profesor quede en dos sesiones superpuestas (salvo permiso explícito).
@@ -277,12 +278,12 @@ Convenciones: PK `id` (bigint) y `uuid` público; `establishment_id` en toda tab
 
 ### 7.1 Entidades
 
-- **establishments**: nombre, slug, timezone, estado, configuración general.
-- **venues** (sedes): establishment\_id, nombre, dirección.
+- **establishments**: nombre, nombre\_normalizado, slug, timezone, estado, configuración general. `slug` y configuración general se definen en una spec posterior.
+- **venues** (sedes): establishment\_id, nombre, nombre\_normalizado, dirección (obligatoria). El alta del establecimiento crea la sede principal; el nombre es único por establecimiento y la sede puede desactivarse o reactivarse.
 - **users**: email (único), password, nombre, apellido, teléfono, fecha de nacimiento, estado (`active`/`suspended`/`blocked`/`pending_deletion`), email\_verified\_at, google\_id, last\_login\_at.
-- **establishment\_user** (membresía de usuario en un establecimiento): user\_id, establishment\_id, role, estado, notas internas, fecha de alta. Único `(user_id, establishment_id)`.
+- **establishment\_user** (membresía de usuario en un establecimiento): user\_id, establishment\_id, role, estado, notas internas, fecha de alta. Único `(user_id, establishment_id)`. Un usuario puede tener varios vínculos activos en establecimientos distintos. `role` se define en la spec 004; las notas internas, en la spec de alumnos; la fecha de alta usa `created_at`.
 - **roles / permissions** (spatie, con scope de establecimiento).
-- **consent\_documents**: tipo (`terms`, `health`), versión, texto. **user\_consents**: user\_id, document\_id, aceptado\_en, ip.
+- **consent\_documents**: tipo (`terms`, `health`), versión, texto. **user\_consents**: user\_id, document\_id, aceptado\_en, ip, scope (`platform`/`establishment`), establishment\_id (nullable). Los consentimientos de plataforma son globales; los específicos pertenecen al establecimiento.
 - **instructors**: establishment\_id, user\_id (opcional), nombre, estado. **instructor\_unavailabilities**: rango de fechas, motivo.
 - **activities**: nombre, descripción, duración, capacidad por defecto, requiere\_membresía, permite\_espera, anticipación\_min/max, requisitos, estado.
 - **activity\_instructor** (pivot).
@@ -314,6 +315,8 @@ Convenciones: PK `id` (bigint) y `uuid` público; `establishment_id` en toda tab
 
 - `UNIQUE (class_session_id, user_id) WHERE status IN ('pending','confirmed','waitlisted','attended')` — evita duplicados (RN-05).
 - `UNIQUE (lower(email))` en users.
+- `UNIQUE (name_normalized)` en establishments y `UNIQUE (establishment_id, name_normalized)` en venues.
+- `UNIQUE (user_id, establishment_id)` en establishment\_user.
 - `INDEX (establishment_id, starts_at)` y `(instructor_id, starts_at, ends_at)` en class\_sessions; evitar solapes de profesor con `EXCLUDE USING gist` sobre `tstzrange` (requiere `btree_gist`).
 - `INDEX (user_id, status)` y `(class_session_id, status)` en reservations.
 - `CHECK (capacity >= 0)`; la capacidad se valida en servicio bajo bloqueo (RN-19).

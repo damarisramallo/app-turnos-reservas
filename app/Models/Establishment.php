@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 #[Fillable(['name', 'timezone'])]
@@ -26,6 +27,16 @@ class Establishment extends Model
         static::creating(function (Establishment $establishment): void {
             $establishment->name_normalized = self::normalizeName($establishment->name);
         });
+    }
+
+    public function venues(): HasMany
+    {
+        return $this->hasMany(Venue::class);
+    }
+
+    public function establishmentLinks(): HasMany
+    {
+        return $this->hasMany(EstablishmentUser::class);
     }
 
     public static function normalizeName(string $name): string

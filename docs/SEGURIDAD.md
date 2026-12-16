@@ -48,7 +48,7 @@ La sección de datos personales resume obligaciones habituales en Argentina (Ley
 - **RS-005** \[P0\] Verificación de email con URL firmada y con expiración; sin verificar no puede reservar (RF-003).
 - **RS-006** \[P0\] Tokens de recuperación de un solo uso, con expiración corta (60 minutos como máximo) e invalidados tras el uso.
 - **RS-007** \[P0\] Cambiar contraseña o email exige la contraseña actual y cierra el resto de las sesiones; se notifica por email al titular.
-- **RS-008** \[P1\] Doble factor (TOTP) obligatorio para Superadministrador y Administrador; opcional para el resto.
+- **RS-008** \[P1\] Doble factor (TOTP) obligatorio para Superadministrador, Administrador y Recepcionista; opcional para Profesor y Alumno.
 - **RS-009** \[P1\] Protección anti-bots (por ejemplo Turnstile o reCAPTCHA) en registro y login tras intentos fallidos.
 - **RS-010** \[P1\] Registro: limitar altas por IP y evitar enumeración de emails mediante rate limiting.
 - **RS-011** \[P2\] Login con Google (F3): vincular solo por email verificado por el proveedor y validar `state` y PKCE.
@@ -80,7 +80,7 @@ La sección de datos personales resume obligaciones habituales en Argentina (Ley
 
 - **RS-040** \[P0\] Todo modelo de negocio lleva `establishment_id` y el *global scope* se aplica por defecto.
 - **RS-041** \[P0\] Route model binding resuelto dentro del scope del establecimiento (evita IDOR: un ID de otro tenant devuelve 404).
-- **RS-042** \[P0\] Consultas crudas, `withoutGlobalScopes` y jobs/comandos de consola requieren revisión explícita y pasan el establecimiento de forma obligatoria.
+- **RS-042** \[P0\] Consultas crudas, `withoutGlobalScopes` y jobs/comandos de consola requieren revisión explícita y pasan el establecimiento de forma obligatoria. Se exceptúan los comandos globales de alta de establecimiento, que aún no tienen establecimiento; la excepción se documenta y se audita.
 - **RS-043** \[P0\] Jobs y notificaciones encolados llevan el `establishment_id` y lo restauran al ejecutarse.
 - **RS-044** \[P0\] Test automatizado que recorre los endpoints con un usuario de otro establecimiento y verifica que nada se lee ni se modifica.
 - **RS-045** \[P1\] Cualquier acción de soporte del Superadministrador sobre un establecimiento (incluida la suplantación) queda auditada y es visible para el cliente.
@@ -234,7 +234,7 @@ Formato: *Dado / Cuando / Entonces*. Cada uno debe tener un test automatizado o 
 - **CA-S03 (RS-006):** un token de recuperación usado o vencido es rechazado.
 - **CA-S04 (RS-021):** el ID de sesión cambia tras iniciar sesión.
 - **CA-S05 (RS-023):** una petición POST sin token CSRF válido responde 419.
-- **CA-S06 (RS-033, RS-041):** un alumno que pide la reserva de otro alumno recibe 404 o 403.
+- **CA-S06 (RS-033, RS-041):** un alumno que pide la reserva de otro alumno recibe 404; si el establecimiento propio está desactivado, recibe 403.
 - **CA-S07 (RS-034):** un profesor que marca asistencia en una clase ajena recibe 403.
 - **CA-S08 (RS-032):** un profesor que intenta editar el precio de un plan recibe 403.
 - **CA-S09 (RS-035):** un administrador no puede asignarse el rol de Superadministrador.
@@ -292,7 +292,6 @@ Formato: *Dado / Cuando / Entonces*. Cada uno debe tener un test automatizado o 
 
 1. Política para menores de edad y consentimiento de responsables (RS-078).
 2. Obligaciones de registro de la base de datos y política de privacidad con asesoramiento legal (RS-077).
-3. Qué roles deben tener doble factor obligatorio y desde qué fase (RS-008).
-4. Proveedor de correo transaccional y de anti-bots.
-5. Retención de logs, notificaciones y backups (RS-074, RS-170).
-6. Si habrá pasarela de pagos en el futuro y su impacto en el alcance de seguridad (RS-068).
+3. Proveedor de correo transaccional y de anti-bots.
+4. Retención de logs, notificaciones y backups (RS-074, RS-170).
+5. Si habrá pasarela de pagos en el futuro y su impacto en el alcance de seguridad (RS-068).

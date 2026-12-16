@@ -84,7 +84,7 @@ Regla: **Booking** es el único módulo que escribe reservas y créditos de cons
 
 - **Estado:** Aceptada
 - **Contexto:** futuros gimnasios clientes con datos aislados.
-- **Decisión:** una base, columna `establishment_id` en toda tabla de negocio, *global scope* de Eloquent aplicado por un trait, y el establecimiento activo resuelto desde la sesión del usuario. Las sedes son una subdivisión dentro del establecimiento.
+- **Decisión:** una base, columna `establishment_id` en toda tabla de negocio, *global scope* de Eloquent aplicado por un trait, y el establecimiento activo resuelto desde el vínculo activo y revalidado en cada petición. Si el usuario tiene varios vínculos activos en establecimientos distintos, elige con cuál operar. Las sedes son una subdivisión dentro del establecimiento.
 - **Alternativas:** base por tenant (más aislamiento, mucho más costo operativo); esquema por tenant.
 - **Consecuencias:** hay que garantizar que **ninguna consulta** escape del scope. Se agrega un test automatizado que recorre los endpoints y verifica que un usuario no ve datos de otro establecimiento (CA-053). Los índices compuestos empiezan con `establishment_id` cuando corresponde.
 
