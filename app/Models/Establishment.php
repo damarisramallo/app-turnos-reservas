@@ -4,12 +4,12 @@ namespace App\Models;
 
 use App\Enums\ActiveStatus;
 use App\Models\Concerns\HasPublicUuid;
+use App\Support\Names\NameNormalizer;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Str;
 
 #[Fillable(['name', 'timezone'])]
 #[Hidden(['name_normalized'])]
@@ -41,7 +41,7 @@ class Establishment extends Model
 
     public static function normalizeName(string $name): string
     {
-        return Str::squish(Str::lower($name));
+        return NameNormalizer::normalize($name);
     }
 
     /**

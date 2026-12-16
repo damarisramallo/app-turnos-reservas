@@ -9,7 +9,7 @@ Regla: en cada tarea, primero el test que falla, luego la implementación, y no 
 - [x] **T1. Migraciones, modelos y factories de sedes y vínculos.** RF-5, RF-6, RF-7, RF-8
   - Hecho cuando las migraciones de `venues` y `establishment_user`, sus modelos y factories existen; los tests verifican UUID, estado activo por defecto, FK `RESTRICT`, unicidad de nombre de sede por establecimiento y unicidad del par usuario-establecimiento, y `php artisan test --filter=Tenancy` está en verde.
 
-- [ ] **T2. Estado de usuario, normalización y elegibilidad para vínculos.** RF-2, RF-3, RF-4, RF-7, RF-18
+- [x] **T2. Estado de usuario, normalización y elegibilidad para vínculos.** RF-2, RF-3, RF-4, RF-7, RF-18
   - Hecho cuando `users.status`, `UserStatus`, `NameNormalizer` y `User::isEnabledForLink()` existen; los tests cubren usuario activo, suspendido, bloqueado y pendiente de borrado, normalización con mayúsculas/espacios/acentos y zona horaria por defecto, y `php artisan test --filter=Tenancy` está en verde.
 
 - [ ] **T3. Implementar `CreateVenue` y `venue:create`.** RF-5, RF-6, RF-9

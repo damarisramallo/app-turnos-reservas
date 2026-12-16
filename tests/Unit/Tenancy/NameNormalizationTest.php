@@ -1,9 +1,10 @@
 <?php
 
 use App\Models\Establishment;
+use App\Support\Names\NameNormalizer;
 
-it('normalizes establishment names for uniqueness', function (string $input, string $expected) {
-    expect(Establishment::normalizeName($input))->toBe($expected);
+it('normalizes names for uniqueness', function (string $input, string $expected) {
+    expect(NameNormalizer::normalize($input))->toBe($expected);
 })->with([
     'trim and collapse spaces' => ['  CrossFit   Norte  ', 'crossfit norte'],
     'lowercase with accents' => ['BOX ÑANDÚ', 'box ñandú'],
@@ -11,6 +12,11 @@ it('normalizes establishment names for uniqueness', function (string $input, str
 ]);
 
 it('keeps accented names distinct from unaccented names', function () {
-    expect(Establishment::normalizeName('Box Ñandú'))
-        ->not->toBe(Establishment::normalizeName('Box Nandu'));
+    expect(NameNormalizer::normalize('Box Ñandú'))
+        ->not->toBe(NameNormalizer::normalize('Box Nandu'));
+});
+
+it('keeps the establishment normalization wrapper delegating to the shared normalizer', function () {
+    expect(Establishment::normalizeName('  Box   Ñandú  '))
+        ->toBe(NameNormalizer::normalize('  Box   Ñandú  '));
 });

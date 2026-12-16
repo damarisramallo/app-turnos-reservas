@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ActiveStatus;
 use App\Models\Concerns\HasPublicUuid;
+use App\Support\Names\NameNormalizer;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -23,7 +24,7 @@ class Venue extends Model
     protected static function booted(): void
     {
         static::creating(function (Venue $venue): void {
-            $venue->name_normalized = Establishment::normalizeName($venue->name);
+            $venue->name_normalized = NameNormalizer::normalize($venue->name);
         });
     }
 
