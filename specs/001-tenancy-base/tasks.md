@@ -24,7 +24,7 @@ Regla: en cada tarea, primero el test que falla, luego la implementación, y no 
 - [x] **T6. Ciclo de vida de establecimientos.** RF-11, RF-12, RF-13, RF-14
   - Hecho cuando `DeactivateEstablishment`, `ReactivateEstablishment` y sus comandos cambian el estado; repetir la operación devuelve código 0, no actualiza `updated_at` ni borra datos; `php artisan test --filter=EstablishmentLifecycle` está en verde.
 
-- [ ] **T7. Ciclo de vida de sedes.** RF-13, RF-15, RF-16
+- [x] **T7. Ciclo de vida de sedes.** RF-13, RF-15, RF-16
   - Hecho cuando `DeactivateVenue`, `ReactivateVenue` y sus comandos permiten dejar todas las sedes inactivas, rechazan reactivar una sede con establecimiento inactivo y aplican el no-op sin escribir; `php artisan test --filter=VenueLifecycle` está en verde.
 
 - [ ] **T8. Ciclo de vida de vínculos.** RF-13, RF-17, RF-18

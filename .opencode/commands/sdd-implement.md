@@ -10,5 +10,6 @@ Si la tarea toca reservas, créditos, datos de negocio, permisos o entrada de da
 3. Ejecuta `php artisan test` y `./vendor/bin/pint` y muéstrame el resultado.
 4. Marca $2 como hecha en tasks.md e indica qué RF cubre.
 5. Actualiza MEMORY.md.
+6. Al terminar, propón el mensaje de commit con el formato "spec-NNN: Tn descripcion corta", seguido de un segundo párrafo de una línea con los RF cubiertos. No ejecutes git commit.
 
 Después PÁRATE. No empieces la siguiente tarea.
