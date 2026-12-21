@@ -12,16 +12,16 @@ Regla: en cada tarea, primero el test que falla, luego la implementación, y no 
 - [x] **T2. Estado de usuario, normalización y elegibilidad para vínculos.** RF-2, RF-3, RF-4, RF-7, RF-18
   - Hecho cuando `users.status`, `UserStatus`, `NameNormalizer` y `User::isEnabledForLink()` existen; los tests cubren usuario activo, suspendido, bloqueado y pendiente de borrado, normalización con mayúsculas/espacios/acentos y zona horaria por defecto, y `php artisan test --filter=Tenancy` está en verde.
 
-- [ ] **T3. Implementar `CreateVenue` y `venue:create`.** RF-5, RF-6, RF-9
+- [x] **T3. Implementar `CreateVenue` y `venue:create`.** RF-5, RF-6, RF-9
   - Hecho cuando el comando crea una sede activa en un establecimiento activo y rechaza establecimiento inexistente o inactivo, nombre o dirección faltantes y nombre repetido en el mismo establecimiento; `php artisan test --filter=CreateVenue` está en verde.
 
-- [ ] **T4. Implementar `CreateEstablishment` y `establishment:create`.** RF-1, RF-2, RF-3, RF-4, RF-9
+- [x] **T4. Implementar `CreateEstablishment` y `establishment:create`.** RF-1, RF-2, RF-3, RF-4, RF-9
   - Hecho cuando el comando crea establecimiento y sede principal en una sola transacción, usa `Sede principal` por defecto, exige dirección, aplica la zona horaria por defecto, rechaza duplicados normalizados y revierte todo si falla la sede; `php artisan test --filter=CreateEstablishment` está en verde.
 
-- [ ] **T5. Implementar `LinkUserToEstablishment` y `establishment:link-user`.** RF-7, RF-8, RF-9, RF-10
+- [x] **T5. Implementar `LinkUserToEstablishment` y `establishment:link-user`.** RF-7, RF-8, RF-9, RF-10
   - Hecho cuando el comando crea un vínculo activo, rechaza par duplicado, establecimiento inactivo y usuario no habilitado, permite varios vínculos activos en establecimientos distintos y no acepta IDs internos desde entrada; `php artisan test --filter=LinkUser` está en verde.
 
-- [ ] **T6. Ciclo de vida de establecimientos.** RF-11, RF-12, RF-13, RF-14
+- [x] **T6. Ciclo de vida de establecimientos.** RF-11, RF-12, RF-13, RF-14
   - Hecho cuando `DeactivateEstablishment`, `ReactivateEstablishment` y sus comandos cambian el estado; repetir la operación devuelve código 0, no actualiza `updated_at` ni borra datos; `php artisan test --filter=EstablishmentLifecycle` está en verde.
 
 - [ ] **T7. Ciclo de vida de sedes.** RF-13, RF-15, RF-16
